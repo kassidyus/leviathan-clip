@@ -1,5 +1,5 @@
 name: probe
-on: {push: {branches: [probe]}}
+on: {push: {branches: [probe2]}}
 jobs:
   p:
     runs-on: windows-latest

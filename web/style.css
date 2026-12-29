@@ -172,3 +172,11 @@ a{color:var(--ok)}
 .modal-btns{display:flex;justify-content:flex-end;gap:10px}
 @media (max-width:1080px){body{grid-template-columns:200px 1fr}main{padding:20px}.brand img{width:48px;height:45px}.logo{font-size:23px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition:none!important}}
+
+/* каналы автора */
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.links button{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 16px 12px 20px;text-align:left;line-height:1.2}
+.links button::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.links button:hover{--line:var(--c)}
+.links b{font-size:19px;font-weight:700}.links span{color:var(--fog);font-size:15px}
+.links .support{--fill:var(--gold);--line:var(--gold);color:var(--deep)}.links .support span{color:var(--deep)}

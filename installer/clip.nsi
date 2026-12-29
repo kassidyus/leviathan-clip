@@ -4,7 +4,7 @@ Unicode true
 !include LogicLib.nsh
 !include FileFunc.nsh
 !ifndef VERSION
-  !define VERSION "1.0.1"
+  !define VERSION "1.0.2"
 !endif
 !define APP "LEVIATHAN Clip"
 !define EXE "LEVIATHAN-Clip.exe"

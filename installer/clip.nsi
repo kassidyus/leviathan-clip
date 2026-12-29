@@ -2,6 +2,7 @@
 Unicode true
 !include MUI2.nsh
 !include LogicLib.nsh
+!include FileFunc.nsh
 !ifndef VERSION
   !define VERSION "1.0.1"
 !endif
@@ -17,6 +18,8 @@ SetCompressor /SOLID lzma
 SetCompressorDictSize 64
 BrandingText "KASSIDY"
 ManifestDPIAware true
+AllowSkipFiles off
+Var UPD
 VIProductVersion "${VERSION}.0"
 VIAddVersionKey "ProductName" "${APP}"
 VIAddVersionKey "FileDescription" "Установка ${APP}"
@@ -69,9 +72,42 @@ VIAddVersionKey "ProductVersion" "${VERSION}"
   ${EndIf}
 !macroend
 
+; /UPDATE: установщик запустила сама программа, она уже закрывается. Ждём её, ставим и открываем снова.
+Function .onInit
+  StrCpy $UPD 0
+  ${GetParameters} $0
+  ClearErrors
+  ${GetOptions} $0 "/UPDATE" $1
+  ${IfNot} ${Errors}
+    StrCpy $UPD 1
+  ${EndIf}
+FunctionEnd
+
+Function .onInstSuccess
+  ${If} $UPD == 1
+    Banner::destroy
+    Exec '"$INSTDIR\${EXE}"'
+  ${EndIf}
+FunctionEnd
+
+Function .onInstFailed
+  ${If} $UPD == 1
+    Banner::destroy
+    MessageBox MB_OK|MB_ICONEXCLAMATION "Обновление не установилось. Скачай установщик заново: github.com/kassidyus/leviathan-clip/releases. Клипы и настройки на месте."
+  ${EndIf}
+FunctionEnd
+
 Section "Программа" S1
   SectionIn RO
-  !insertmacro CLOSEAPP
+  ${If} $UPD == 1
+    Banner::show "Обновляю LEVIATHAN Clip…"
+    Sleep 2500
+    nsExec::Exec 'taskkill /f /im ${EXE}'
+    Pop $0
+    Sleep 500
+  ${Else}
+    !insertmacro CLOSEAPP
+  ${EndIf}
   RMDir /r "$INSTDIR\_internal"
   SetOutPath "$INSTDIR"
   File /r "..\dist\LEVIATHAN-Clip\*.*"

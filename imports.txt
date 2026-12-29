@@ -44,3 +44,4 @@ webview
 yt_dlp
 yt_dlp.utils
 ctypes.wintypes
+hashlib

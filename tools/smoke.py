@@ -47,4 +47,40 @@ time.sleep(3); shot("shot-main")
 print("Обновление:", api("/api/update")); print("Файл лога:", open(os.path.join(DIR, "data", "app.log"), encoding="utf-8", errors="replace").read()[-1500:])
 r = subprocess.run(["powershell", "-NoProfile", "-Command", "Get-Process LEVIATHAN-Clip,msedgewebview2 -ea 0|select Name,MainWindowTitle,@{n='MB';e={[int]($_.WorkingSet64/1MB)}}|ft -auto|out-string"], capture_output=True, text=True).stdout; print(r)
 if "LEVIATHAN Clip" not in r: fail("нет окна программы")
+# обновление из программы: поддельный «релиз» 9.9.9 с тем же установщиком
+import hashlib, http.server, threading
+SETUP = os.path.abspath("installer/LEVIATHAN-Clip-Setup.exe"); sha = hashlib.sha256(open(SETUP, "rb").read()).hexdigest(); fake = {"sha": "0" * 64}
+class H(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def do_GET(self):
+        if self.path == "/rel":
+            d = json.dumps({"tag_name": "v9.9.9", "assets": [{"name": "LEVIATHAN-Clip-Setup.exe", "state": "uploaded", "size": os.path.getsize(SETUP),
+                "digest": "sha256:" + fake["sha"], "browser_download_url": "http://127.0.0.1:8799/setup"}]}).encode()
+        else: d = open(SETUP, "rb").read()
+        self.send_response(200); self.send_header("Content-Length", str(len(d))); self.end_headers(); self.wfile.write(d)
+threading.Thread(target=http.server.ThreadingHTTPServer(("127.0.0.1", 8799), H).serve_forever, daemon=True).start()
+p.kill(); p.wait(); time.sleep(3)
+p = subprocess.Popen([os.path.join(DIR, "LEVIATHAN-Clip.exe")], env={**os.environ, "LEVIATHAN_CLIP_UPDATE_URL": "http://127.0.0.1:8799/rel"})
+def alive(old=0, sec=150):
+    for _ in range(sec * 2):
+        try:
+            st = api("/api/status")
+            if st["pid"] != old: return st
+        except Exception: pass
+        time.sleep(0.5)
+    fail("программа не открылась")
+old = alive()["pid"]; before = [c["id"] for c in api("/api/clips")]; lic = os.path.join(DIR, "LICENSE.txt"); os.remove(lic)
+print("Найдено:", api("/api/update?force=true")); api("/api/update/install", {})
+for _ in range(120):
+    u = api("/api/update")
+    if u["state"] == "error": break
+    time.sleep(0.5)
+print("Подмена файла:", u)
+if "SHA-256" not in u["error"] or os.path.exists(lic): fail("подменённый установщик не отклонён")
+fake["sha"] = sha; time.sleep(6); api("/api/update?force=true"); api("/api/update/install", {}); t = time.time()
+time.sleep(9); shot("shot-update")
+st = alive(old); print(f"Обновилась и открылась за {time.time() - t:.0f} с", st)
+if not os.path.exists(lic) or [c["id"] for c in api("/api/clips")] != before or api("/api/settings")["ai_api_key"] != "test-key": fail("после обновления что-то пропало")
+time.sleep(12); shot("shot-updated")
+if os.path.exists(os.path.join(DIR, "data", "update")): fail("установщик не убран")
 print("ВСЁ ХОРОШО")

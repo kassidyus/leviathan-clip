@@ -16,3 +16,11 @@ for a, b in ((1000, 1030), (5000, 5040)):
 try:
     m = chat.fetch_window(chat.twitch_video_id(u), 1000, 1400); print("ЧАТ", len(m), [sorted(x) for x in m[:1]])
 except BaseException: traceback.print_exc()
+import json, urllib.request
+def gql(v, off):
+    b = [{"operationName": "VideoCommentsByOffsetOrCursor", "variables": {"videoID": v, "contentOffsetSeconds": off}, "extensions": {"persistedQuery": {"version": 1, "sha256Hash": "b70a3591ff0f4e0313d126c6a1502d79a1c02baebb288227c582044aa76adf6a"}}}]
+    r = urllib.request.Request("https://gql.twitch.tv/gql", json.dumps(b).encode(), {"Client-ID": "kimne78kx3ncx6brgo4mv6wki5h1ko", "Content-Type": "application/json"})
+    try: return urllib.request.urlopen(r, timeout=20).read().decode()
+    except urllib.error.HTTPError as e: return "HTTP %s %s" % (e.code, e.read()[:300])
+v = chat.twitch_video_id(u); x = gql(v, 0); print("RAW", len(x), x[:900])
+print("MSG", [len(chat.fetch_window(v, k, k + 600)) for k in range(0, 6000, 600)])

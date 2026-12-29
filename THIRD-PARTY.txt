@@ -1,0 +1,31 @@
+LEVIATHAN Clip использует сторонние компоненты. Каждый распространяется по своей лицензии,
+лицензия LEVIATHAN Clip их не ограничивает. Тексты лицензий лежат внутри пакетов в папке _internal
+и рядом с программами, а также по ссылкам ниже.
+
+Отдельные программы, без изменений:
+- FFmpeg 7.1.1 (ffmpeg.exe, ffprobe.exe и библиотеки в папке ffmpeg), GPL-3.0, (c) The FFmpeg developers.
+  Сборка gyan.dev: https://github.com/GyanD/codexffmpeg/releases/tag/7.1.1
+  Исходный код: https://github.com/FFmpeg/FFmpeg/tree/n7.1.1, https://www.gyan.dev/ffmpeg/builds
+- Deno (deno.exe), MIT, (c) The Deno authors, https://github.com/denoland/deno
+
+Модели:
+- GigaAM-v4, распознавание русской речи, MIT, (c) GigaChat Team, https://github.com/salute-developers/GigaAM
+  Экспорт ONNX: https://huggingface.co/istupakov/gigaam-v4-onnx (скачивается отдельно)
+- Whisper, MIT, (c) OpenAI, https://github.com/openai/whisper (скачивается, только если выбран)
+- YuNet, поиск лица, MIT, (c) Shiqi Yu, https://github.com/opencv/opencv_zoo
+
+Библиотеки Python:
+- onnx-asr, faster-whisper, CTranslate2, FastAPI, pythonnet, clr_loader: MIT
+- ONNX Runtime: MIT, (c) Microsoft Corporation
+- NumPy, PyAV, Uvicorn, Starlette, pywebview: BSD-3-Clause
+- OpenCV, huggingface_hub, tokenizers, python-multipart: Apache-2.0
+- Streamlink: BSD-2-Clause
+- yt-dlp: Unlicense, yt-dlp-ejs: Unlicense, MIT, ISC
+- certifi: MPL-2.0, https://github.com/certifi/python-certifi
+- Python: PSF License 2.0
+- Собрано с помощью PyInstaller (GPL-2.0 с исключением для собранных программ) и Cython (Apache-2.0)
+
+Шрифты интерфейса: Sofia Sans Condensed и Sofia Sans Extra Condensed, SIL Open Font License 1.1,
+(c) The Sofia Sans Project Authors, https://github.com/lettersoup/Sofia-Sans
+
+tools/speech-test.wav: синтезированная речь, нужна только для автопроверки сборки.

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEVIATHAN Clip</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#050507">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg hidden><symbol id="i-cut" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9h16M8 5v4M16 5v4M10 12.5v3.5l3.5-1.75z"/></symbol><symbol id="i-clips" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol><symbol id="i-live" viewBox="0 0 24 24"><path d="M12 10.5v3M12 12h.01M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></symbol><symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M13 5v4M4 17h3M11 17h9M7 15v4"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></symbol><symbol id="i-top" viewBox="0 0 24 24"><path d="M5 20v-7h4v7M10 20V5h4v15M15 20v-10h4v10"/></symbol><symbol id="i-find" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M15.5 15.5L20 20"/></symbol><symbol id="i-text" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 11h5M15 11h2M7 15h2M12 15h5"/></symbol><symbol id="i-trim" viewBox="0 0 24 24"><path d="M7 3v14h14M3 7h14v14"/></symbol></svg>
+<aside>
+  <div class="brand"><img src="logo.svg" alt=""><div class="logo">LEVIATHAN<span>Clip</span></div></div>
+  <nav>
+    <button data-tab="cut" class="active"><svg class="ic"><use href="#i-cut"/></svg>Нарезка</button>
+    <button data-tab="clips"><svg class="ic"><use href="#i-clips"/></svg>Клипы<span id="clipcount" class="count"></span></button>
+    <button data-tab="live"><svg class="ic"><use href="#i-live"/></svg>Прямой эфир</button>
+    <button data-tab="settings"><svg class="ic"><use href="#i-set"/></svg>Настройки</button>
+  </nav>
+  <div class="rail-end">
+    <button id="activity" class="activity" hidden>
+      <span class="spinner"></span><span id="act-text"></span>
+      <span class="act-bar"><i id="act-fill"></i></span>
+    </button>
+    <button id="update" hidden></button>
+    <div id="ver" class="rail-ver"></div>
+  </div>
+</aside>
+
+<main>
+<!-- НАРЕЗКА -->
+<section id="cut" class="tab active">
+  <h1>Нарезка</h1>
+  <div class="card">
+    <h2>Добавить запись</h2>
+    <div id="drop" class="drop">
+      <button class="primary big-btn" id="pick"><svg class="ic"><use href="#i-folder"/></svg>Выбрать записи на ПК</button>
+      <div class="muted">Или перетащи файлы сюда, можно сразу несколько</div>
+    </div>
+    <div id="upload" class="upload" hidden>
+      <div class="up-top"><b id="up-name"></b><span id="up-text" class="muted"></span></div>
+      <div class="bar"><i id="up-fill"></i></div>
+    </div>
+    <div class="row">
+      <input id="url" placeholder="Ссылка на запись: https://www.twitch.tv/videos/…  (Twitch, YouTube, Kick)">
+      <input id="game" list="mygames" placeholder="Игра (необязательно)" class="game-in">
+      <datalist id="mygames"></datalist>
+      <button class="primary" id="go">Нарезать по ссылке</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h2>Поиск по стриму</h2><span class="muted small">Найди фразу и сделай клип с этого места</span></div>
+    <div class="row">
+      <select id="srcsel"><option value="">— запись —</option></select>
+      <input id="sq" placeholder="Что искать в речи: «краснуха», «минус два», «смотри»…">
+      <button class="primary" id="sgo"><svg class="ic"><use href="#i-find"/></svg>Найти</button>
+    </div>
+    <div class="row small muted">Клип: <label>до <input id="sbefore" type="number" value="15" min="2" step="1" class="num"> с</label>
+      <label>после <input id="safter" type="number" value="20" min="2" step="1" class="num"> с</label></div>
+    <div id="sres"></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h2>Задачи</h2><button id="clearjobs" class="ghost">Убрать завершённые</button></div>
+    <div id="jobs"></div>
+  </div>
+</section>
+
+<!-- КЛИПЫ -->
+<section id="clips" class="tab">
+  <h1>Клипы</h1>
+  <div class="toolbar">
+    <label class="selall"><input type="checkbox" id="selall"> Выбрать все</label>
+    <span id="selinfo" class="muted"></span>
+    <span class="spacer"></span>
+    <button id="topsel" disabled title="Склеить выбранные клипы в одно видео: самый сильный — последним"><svg class="ic"><use href="#i-top"/></svg><span>Топ из выбранных</span></button>
+    <button id="delsel" class="danger" disabled><svg class="ic"><use href="#i-trash"/></svg>Удалить выбранные</button>
+    <button id="delall" class="danger"><svg class="ic"><use href="#i-trash"/></svg>Удалить все</button>
+    <button id="openclips"><svg class="ic"><use href="#i-folder"/></svg>Папка с клипами</button>
+  </div>
+  <div id="cliplist" class="grid"></div>
+</section>
+
+<!-- LIVE -->
+<section id="live" class="tab">
+  <h1>Прямой эфир</h1>
+  <div class="card">
+    <h2>Нарезка во время стрима</h2>
+    <p class="muted">Пишет стрим в буфер, следит за громкостью и чатом Twitch и сам режет пики. ИИ отбрасывает бои с ботами и зомби. Кнопка «Клип!» — забрать последние секунды вручную.</p>
+    <div class="row">
+      <input id="liveurl" placeholder="https://www.twitch.tv/твой_канал">
+      <button class="primary" id="livestart">Старт</button>
+      <button id="livestop">Стоп</button>
+      <button class="big" id="liveclip">Клип!</button>
+    </div>
+    <div class="stats">
+      <div><b id="lstatus">—</b><span>статус</span></div>
+      <div><b id="lbuf">0</b><span>секунд в буфере</span></div>
+      <div><b id="lclips">0</b><span>клипов за эфир</span></div>
+    </div>
+    <canvas id="lgraph" width="1000" height="160"></canvas>
+    <p class="muted small"><i class="leg" style="background:#45e08f"></i>громкость &nbsp; <i class="leg" style="background:#ffbf3f"></i>активность чата, последние 2 минуты</p>
+  </div>
+</section>
+
+<!-- НАСТРОЙКИ -->
+<section id="settings" class="tab">
+  <h1>Настройки</h1>
+  <div class="card">
+    <h2>Кадр клипа</h2>
+    <p class="muted">Вебку программа находит сама на каждой записи. Если ошиблась, выключи «Искать вебку самой» ниже и обведи её мышкой на кадре. Рамкой игры можно выбрать, какую часть игры показывать.</p>
+    <div class="row">
+      <select id="layout">
+        <option value="cam_top">Вебка сверху, игра снизу</option>
+        <option value="center">Только игра (центр)</option>
+        <option value="blur">Игра целиком на размытом фоне</option>
+        <option value="face">Умный кроп по лицу/человеку</option>
+      </select>
+      <label><input type="radio" name="rectmode" value="cam" checked> рамка вебки</label>
+      <label><input type="radio" name="rectmode" value="game"> рамка игры</label>
+      <button id="resetgame">Игра: авто</button>
+      <button id="loadframe">Обновить кадр</button>
+    </div>
+    <div class="row">
+      <label>Формат: <select id="aspect">
+        <option value="9:16">9:16 — TikTok / Shorts</option>
+        <option value="16:9">16:9 — YouTube (горизонт)</option>
+        <option value="1:1">1:1 — квадрат</option>
+        <option value="4:5">4:5 — лента</option>
+      </select></label>
+      <label>Высота вебки в клипе: <input type="range" id="camh" min="0.2" max="0.5" step="0.01"> <span id="camhv"></span></label>
+    </div>
+    <div class="editor-wrap">
+      <div class="editor"><canvas id="frame" width="960" height="540"></canvas></div>
+      <div class="preview"><canvas id="pv" width="270" height="480"></canvas><div class="muted small">так будет в клипе</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+        <div class="form" id="form"></div>
+    <div class="row savebar"><button class="primary" id="save">Сохранить</button><span id="saved" class="muted"></span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Журнал</h2></div>
+    <pre id="log"></pre>
+  </div>
+</section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<div id="modal" class="modal" hidden><div class="modal-box"><img src="logo.svg" alt=""><div id="modal-text" class="selectable"></div><div id="modal-btns" class="modal-btns"></div></div></div>
+<input type="file" id="filein" accept="video/*" multiple hidden>
+<script src="app.js"></script>
+</body>
+</html>

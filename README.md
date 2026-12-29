@@ -69,9 +69,9 @@
 > [!IMPORTANT]
 > **Перед запуском сверь SHA-256.** Если файл изменён хоть на один байт, отпечаток будет другим.
 
-**SHA-256 файла `LEVIATHAN-Clip-Setup.exe`, версия <!--ver-->1.0.1<!--/ver-->:**
+**SHA-256 файла `LEVIATHAN-Clip-Setup.exe`, версия <!--ver-->1.0.2<!--/ver-->:**
 
-<code><!--sha-->bbd84507780f65ed8ae1851a6ae55d209e04f337af1f4188597acd24d52afa62<!--/sha--></code>
+<code><!--sha-->95ae3fe7aca080e275e43f38f9b8c63f741b9321c3a0dc0bb209a457387da570<!--/sha--></code>
 
 1. Открой папку, куда скачал файл.
 2. Зажми **Shift**, нажми правой кнопкой по пустому месту и выбери **«Открыть в терминале»** или «Открыть окно PowerShell здесь».
@@ -153,9 +153,9 @@ Download the program **only** from [Releases](../../releases/latest).
 > [!IMPORTANT]
 > **Check the SHA-256 before running the file.** If even one byte has changed, the fingerprint will be different.
 
-**SHA-256 of `LEVIATHAN-Clip-Setup.exe`, version <!--ver-->1.0.1<!--/ver-->:**
+**SHA-256 of `LEVIATHAN-Clip-Setup.exe`, version <!--ver-->1.0.2<!--/ver-->:**
 
-<code><!--sha-->bbd84507780f65ed8ae1851a6ae55d209e04f337af1f4188597acd24d52afa62<!--/sha--></code>
+<code><!--sha-->95ae3fe7aca080e275e43f38f9b8c63f741b9321c3a0dc0bb209a457387da570<!--/sha--></code>
 
 1. Open the folder with the downloaded file.
 2. Hold **Shift**, right-click an empty space and choose **"Open in Terminal"** or "Open PowerShell window here".

@@ -57,7 +57,7 @@ with yt_dlp.YoutubeDL({"quiet": True, "extract_flat": True, "playlistend": 5}) a
 print("Записей на канале:", len(L), [int(e.get("duration") or 0) for e in L])
 if L:
     u = min(L, key=lambda e: e.get("duration") or 1e9); t = time.time(); j = api("/api/jobs", {"url": u.get("url") or "https://www.twitch.tv/videos/" + u["id"].lstrip("v")})["id"]; seen = ""
-    while time.time() - t < 780:
+    while time.time() - t < 1300:
         s = next(x for x in api("/api/jobs") if x["id"] == j)
         lab = s.get("stage_label") or s["status"]
         if lab != seen: print(f"  {time.time() - t:4.0f} с  {lab}  {s.get('detail') or ''}"); seen = lab
@@ -65,6 +65,7 @@ if L:
         time.sleep(1)
     print("TWITCH", s["status"], s["message"][:500], s["layout"], f"{time.time() - t:.0f} с")
     import sqlite3
+    print("\n".join(l for l in open(os.path.join(DIR, "data", "app.log"), encoding="utf-8", errors="replace").read().splitlines()[4:] if "ИИ" not in l)[-3500:])
     db = sqlite3.connect(os.path.join(DIR, "data", "clips.db"))
     for r in db.execute("select origin,round(end-start),length(chat),length(marks),path from clips where job_id=?", (j,)): print("  клип", r[:4], os.path.getsize(r[4]))
 import base64

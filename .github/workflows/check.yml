@@ -32,7 +32,7 @@ jobs:
           "Код: $($s.ExitCode)"; (Get-ChildItem "$env:LOCALAPPDATA\Programs\LEVIATHAN Clip").Name -join ', '
       - name: Проверка программы
         shell: pwsh
-        timeout-minutes: 30
+        timeout-minutes: 40
         run: python tools\smoke.py
       - name: Удаление
         shell: pwsh

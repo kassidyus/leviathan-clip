@@ -1,15 +1,17 @@
-**Первая версия**
+**Что исправлено**
 
-- Находит в записи перестрелки, красные предметы и смешные моменты, делает вертикальные клипы.
-- Русская речь распознаётся на твоём компьютере моделью GigaAM-v4.
-- Сама находит вебку, ставит субтитры в четырёх стилях, запикивает мат.
-- Правка слов, обрезка, затравка, зум на килле, музыка и подборка «Топ» прямо в программе.
-- Работает и во время стрима.
+- Gemini работает с новыми ключами: по умолчанию теперь стоит модель `gemini-3.5-flash-lite`.
+- Если ИИ просит подождать, программа ждёт и повторяет запрос. Раньше этот бой оставался без проверки.
+- Ответы Gemini больше не обрываются на середине.
+- Программа предлагает обновиться, только когда установщик уже можно скачать.
 
-**First release**
+Настройки и клипы при обновлении сохраняются: запусти новый установщик, старую версию удалять не надо.
 
-- Finds firefights, rare loot and funny moments in a recording and makes vertical clips.
-- Russian speech is recognised on your computer with GigaAM-v4.
-- Finds the webcam by itself, adds subtitles in four styles, bleeps swearing.
-- Word editing, trimming, teaser, kill zoom, music and "Top" compilations inside the program.
-- Works during a live stream too.
+**Fixes**
+
+- Gemini works with new API keys: the default model is now `gemini-3.5-flash-lite`.
+- When the AI service asks to wait, the program waits and retries instead of leaving that fight unchecked.
+- Gemini answers are no longer cut off halfway.
+- The program offers an update only once the installer is ready to download.
+
+Your settings and clips are kept: run the new installer, no need to uninstall the old version.

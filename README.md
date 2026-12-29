@@ -71,7 +71,7 @@
 
 **SHA-256 файла `LEVIATHAN-Clip-Setup.exe`, версия <!--ver-->1.0.0<!--/ver-->:**
 
-<code><!--sha-->появится вместе с релизом<!--/sha--></code>
+<code><!--sha-->124cf98694aa691ee621f3ca8cb500660d84f632cf22b4acae4dab683dae059a<!--/sha--></code>
 
 1. Открой папку, куда скачал файл.
 2. Зажми **Shift**, нажми правой кнопкой по пустому месту и выбери **«Открыть в терминале»** или «Открыть окно PowerShell здесь».
@@ -155,7 +155,7 @@ Download the program **only** from [Releases](../../releases/latest).
 
 **SHA-256 of `LEVIATHAN-Clip-Setup.exe`, version <!--ver-->1.0.0<!--/ver-->:**
 
-<code><!--sha-->will appear with the release<!--/sha--></code>
+<code><!--sha-->124cf98694aa691ee621f3ca8cb500660d84f632cf22b4acae4dab683dae059a<!--/sha--></code>
 
 1. Open the folder with the downloaded file.
 2. Hold **Shift**, right-click an empty space and choose **"Open in Terminal"** or "Open PowerShell window here".

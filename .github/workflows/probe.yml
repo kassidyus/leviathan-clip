@@ -1,0 +1,16 @@
+name: probe
+on: {push: {branches: [probe]}}
+jobs:
+  p:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env: {PYTHONUTF8: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - shell: bash
+        run: |
+          pip install -q numpy "yt-dlp[default]"
+          curl -sSfL -o ff.7z https://github.com/GyanD/codexffmpeg/releases/download/7.1.1/ffmpeg-7.1.1-full_build-shared.7z; 7z x -y -ooff ff.7z >/dev/null; mkdir ffmpeg; cp off/*/bin/* ffmpeg/
+          python tools/probe.py
